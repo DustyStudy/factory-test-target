@@ -25,3 +25,8 @@ def test_reverse_words():
 def test_repeat_text():
     assert repeat_text("ab", 3) == "ababab"
     assert repeat_text("x", 0) == ""
+
+
+def test_greet_strips_surrounding_whitespace():
+    assert greet("  Ada \n") == "Hello, Ada!"
+    assert greet("Ada Lovelace") == "Hello, Ada Lovelace!"
