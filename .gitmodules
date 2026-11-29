@@ -1,0 +1,4 @@
+[submodule "vendor/gate"]
+	path = vendor/gate
+	url = https://github.com/DustyStudy/pr-risk-gate.git
+	ignore = all
