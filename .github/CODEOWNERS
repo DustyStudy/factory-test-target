@@ -1,0 +1,4 @@
+# Security-owned paths only. No catch-all `*` rule (see pr-risk-gate CODEOWNERS.example).
+/.github/         @DustyStudy
+**/auth/**        @DustyStudy
+/docs/security/   @DustyStudy
