@@ -1,0 +1,48 @@
+name: Strip PR footer
+
+# Why: the Claude Code cloud proxy appends an AI-attribution footer to PR bodies on create and on
+# every edit; a GITHUB_TOKEN edit bypasses that proxy and does not retrigger workflows.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: strip-pr-footer-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    name: Strip attribution footer
+    # Fork PRs get a read-only token, so skip them. The body is only tested here, never run.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.body, 'Claude Code')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      pull-requests: write # PATCH the PR body
+    steps:
+      - name: Strip trailing attribution lines
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$REPO/pulls/$PR" --jq '.body // ""' > body.in
+          # Only attribution lines at the very end go, then one `---` rule left dangling above them.
+          # \xF0\x9F\xA4\x96 is the robot emoji of Claude Code's default footer.
+          perl -0777 -pe '
+            my $n = 0;
+            $n++ while s{(?:\A|\r?\n)[ \t]*(?:_?(?:\xF0\x9F\xA4\x96[ \t]*)?Generated[ ](?:by|with)[ ]\[Claude[ ]Code\]\(https://claude\.(?:ai|com)/[^)\s]*\)_?|https://claude\.ai/code/session_\S+)\s*\z}{};
+            if ($n) { s{(?:\A|\r?\n)[ \t]*-{3,}\s*\z}{}; s{\s+\z}{}; }
+          ' body.in > body.out
+          if cmp --silent body.in body.out; then
+            echo "No trailing attribution footer; body left unchanged."
+          else
+            gh api -X PATCH "repos/$REPO/pulls/$PR" -F body=@body.out --silent
+            echo "Stripped attribution footer from PR #$PR."
+          fi
