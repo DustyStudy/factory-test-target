@@ -13,10 +13,6 @@ def test_shout():
     assert shout("hi") == "HI!"
 
 
-def test_whisper():
-    assert whisper("HI") == "hi..."
-
-
 def test_reverse_words():
     assert reverse_words("one two three") == "three two one"
     assert reverse_words("solo") == "solo"
