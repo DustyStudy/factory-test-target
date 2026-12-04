@@ -22,7 +22,7 @@ jobs:
       contents: read
     # REPLACE the all-zero placeholder with the full 40-character commit SHA of the release you
     # reviewed, and set the version comment to match. The gate runs its scripts and policy from this SHA.
-    uses: DustyStudy/pr-risk-gate/.github/workflows/pr-gate.yml@05239656efd7bad7a4dcdded578fc691fabe0426 # v1.3.0
+    uses: DustyStudy/pr-risk-gate/.github/workflows/pr-gate.yml@207949cff2a963dc7d23308b2c4fc1fea2252b28 # fix/r5-egress-block (R5 live proof, not a release)
     with:
       app_id: ${{ vars.PR_RISK_APP_ID }}
     # Passing the name satisfies the gate's required secret; the value comes from the pr-risk-gate environment.
