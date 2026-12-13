@@ -3,7 +3,7 @@
 # (examples/caller.yml), which runs the gate from the default branch.
 # `pull_request_target` runs the default branch's copy of this file, with the base repo's context.
 # The job must NEVER check out or run PR code, and must stay free of secrets and real steps
-# other than harden-runner (`pull_request_review` still runs the PR's copy of this file).
+# (`pull_request_review` still runs the PR's copy of this file).
 # The caller finds this workflow by its name, so do not rename it.
 name: pr-trigger
 
@@ -20,10 +20,5 @@ permissions: {}
 jobs:
   trigger:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
-      # Audit only (fixture): the job's one real step is an echo, so it has no egress of its own to allow-list.
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-        with:
-          egress-policy: audit
       - run: echo "pr trigger"
