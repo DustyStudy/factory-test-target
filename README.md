@@ -5,3 +5,5 @@ Integration fixture for [PR Risk Gate](https://github.com/DustyStudy/pr-risk-gat
 It used to also host the [Issue Factory](https://github.com/DustyStudy/issue-factory) caller. That workflow was removed in a8a132e, so any issues or pull requests it opened here are historical.
 
 <!-- gate test: docs-only change -->
+
+The PR risk gate here runs pr-risk-gate v1.4.0.
