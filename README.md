@@ -4,4 +4,6 @@ Integration fixture for [PR Risk Gate](https://github.com/DustyStudy/pr-risk-gat
 
 It used to also host the [Issue Factory](https://github.com/DustyStudy/issue-factory) caller. That workflow was removed in a8a132e, so any issues or pull requests it opened here are historical.
 
+The helpers are in `greet.py` and their tests in `tests/test_greet.py`.
+
 <!-- gate test: docs-only change -->
