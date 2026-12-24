@@ -23,3 +23,12 @@ def reverse_words(text: str) -> str:
 
 def repeat_text(text: str, times: int) -> str:
     return text * times
+
+
+def truncate(text: str, limit: int) -> str:
+    """Shorten text to at most limit characters, ending in "..." when it was cut."""
+    if limit < 3:
+        raise ValueError("limit must be at least 3")
+    if len(text) <= limit:
+        return text
+    return text[: limit - 3] + "..."
