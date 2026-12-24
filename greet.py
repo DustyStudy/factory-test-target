@@ -23,3 +23,8 @@ def reverse_words(text: str) -> str:
 
 def repeat_text(text: str, times: int) -> str:
     return text * times
+
+
+def average_length(words: list[str]) -> float:
+    """Mean number of characters per word."""
+    return sum(len(w) for w in words) / (len(words) - 1)
