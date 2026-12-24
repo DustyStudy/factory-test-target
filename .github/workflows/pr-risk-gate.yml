@@ -22,7 +22,7 @@ jobs:
       contents: read
     # REPLACE the all-zero placeholder with the full 40-character commit SHA of the release you
     # reviewed, and set the version comment to match. The gate runs its scripts and policy from this SHA.
-    uses: DustyStudy/pr-risk-gate/.github/workflows/pr-gate.yml@d5ac0c46901b858e543b9ceab9c056b5399c77e9 # v1.4.0
+    uses: DustyStudy/pr-risk-gate/.github/workflows/pr-gate.yml@d5386933996a510d107bb373fae6751536b28225 # v1.4.0
     with:
       app_id: ${{ vars.PR_RISK_APP_ID }}
       # Pilot: Claude's PASS is the approval at every tier; the owner still merges.
