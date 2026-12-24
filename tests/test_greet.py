@@ -1,4 +1,6 @@
-from greet import farewell, greet, repeat_text, reverse_words, shout, whisper
+import pytest
+
+from greet import farewell, greet, repeat_text, reverse_words, shout, truncate, whisper
 
 
 def test_greet():
@@ -25,3 +27,11 @@ def test_reverse_words():
 def test_repeat_text():
     assert repeat_text("ab", 3) == "ababab"
     assert repeat_text("x", 0) == ""
+
+
+def test_truncate():
+    assert truncate("hello", 5) == "hello"
+    assert truncate("hello world", 8) == "hello..."
+    assert truncate("hello", 3) == "..."
+    with pytest.raises(ValueError):
+        truncate("hello", 2)
