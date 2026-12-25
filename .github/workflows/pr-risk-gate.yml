@@ -22,7 +22,7 @@ jobs:
       contents: read
     # REPLACE the all-zero placeholder with the full 40-character commit SHA of the release you
     # reviewed, and set the version comment to match. The gate runs its scripts and policy from this SHA.
-    uses: DustyStudy/pr-risk-gate/.github/workflows/pr-gate.yml@ac4daf63b29176a7f654487ba71dfc8a7e6ac2be # v1.4.1
+    uses: DustyStudy/pr-risk-gate/.github/workflows/pr-gate.yml@a21bb6c00f487dddde1b2979095d61cef9f1c8b3 # v1.5.0 candidate
     with:
       # A literal: any writer can edit a repository variable.
       app_id: "5879426"
