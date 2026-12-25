@@ -10,3 +10,10 @@ updates:
         patterns: ["*"]
     cooldown:
       default-days: 7
+  # Keeps the hash-pinned test tools in requirements-dev.txt current.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
