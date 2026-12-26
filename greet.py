@@ -21,5 +21,9 @@ def reverse_words(text: str) -> str:
     return " ".join(reversed(text.split()))
 
 
+def count_words(text: str) -> int:
+    return len(text.split())
+
+
 def repeat_text(text: str, times: int) -> str:
     return text * times
